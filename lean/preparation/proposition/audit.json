@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There are no column successors at width one, so all 3⁵ assignments are counted and give the first OEIS term 243.",
+      "clause": "labelled-array-count",
+      "conclusion": "The count includes each legal assignment once and retains the row and column labels specified in the manuscript.",
+      "definitions": "A function Fin 5 × Fin n → Fin 3 labels every position of the array with exactly one member of {0,1,2}. Nat.card counts the legal subtype.",
+      "dependencies": "The frozen target uses Mathlib finite indices and Nat.card. In the fixed proof, U5 n unfolds to the upstream filtered cardinality T n 5.",
+      "hypotheses": "Membership in the subtype requires both horizontal legality in each row and compatibility of each successive pair of rows.",
+      "nonvacuity": "The function assigning zero to every position satisfies both local restrictions and contributes at every width.",
+      "quantifiers": "The source defines the count for every positive width, and the Lean function is defined for every natural width with height fixed at five.",
+      "scope_and_credit": "The literal enumeration is from Hardin’s A233158 NAME and COMMENTS. The manuscript uses the fifth row of the A233155 table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final column has no successor, so the bounds give every interior horizontal bond and exclude wraparound.",
+      "clause": "horizontal-neighbours",
+      "conclusion": "The sum of the two natural representatives is unequal to two, exactly the exclusion of an adjacent value equal to 2−x in the OEIS name.",
+      "definitions": "The positions with zero-based columns j.val and j.val+1 map to the two one-based entries x_{i,j} and x_{i,j+1} in the manuscript.",
+      "dependencies": "The target row predicate at lines 3–5 has the same body as rowLegal at lines 41–43 of the fixed RowTransfer dependency.",
+      "hypotheses": "The proof parameter j.val+1<k certifies that the successor column is inside the rectangle, and values are taken via Fin.val.",
+      "nonvacuity": "There are horizontal pairs at width two or greater, all of which satisfy the condition in the array filled with zero.",
+      "quantifiers": "The outer Legal predicate ranges over all five rows, and rowLegal ranges over every column having a successor in that row.",
+      "scope_and_credit": "The horizontal rule comes from the A233158 NAME and applies across consecutive columns in each labelled row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The top row of an adjacent pair has one-based index at most four, and the left column of a pair has index strictly below the width.",
+      "clause": "antidiagonal-neighbours",
+      "conclusion": "The sum of these two entries is unequal to two, preserving the antidiagonal orientation shown in the source examples and the manuscript.",
+      "definitions": "Compatible takes the successor column of the upper row and the current column of the lower row, which gives (i,j+1) and (i+1,j).",
+      "dependencies": "The target compatibility predicate and row pairing match compatible and Legal at lines 45–57 of the fixed RowTransfer dependency.",
+      "hypotheses": "The strict row and column successor inequalities keep both entries inside the rectangle and give its antidiagonal bonds.",
+      "nonvacuity": "At width two there are four antidiagonal pairs, each with sum zero in the array filled with zero.",
+      "quantifiers": "Legal quantifies over each row with a successor, and Compatible quantifies over each column with a successor.",
+      "scope_and_credit": "A233158 NAME gives the antidiagonal restriction. Frozen README line 9 states it explicitly in coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural parameter zero gives width twelve and lagged widths eleven down through five, all within the positive source domain.",
+      "clause": "recurrence-index-range",
+      "conclusion": "The Lean proposition demands the recurrence at all and exactly the widths covered by the source FORMULA.",
+      "definitions": "The manuscript uses n as the width when defining the count, m as the recurrence width, and n as the natural shift in the Lean statement.",
+      "dependencies": "The pinned TrureTuring result uses the same natural parameter and the same n+12 left-hand argument as the frozen target.",
+      "hypotheses": "The source threshold is the only restriction on the recurrence index. The shift incorporates that restriction into the quantified domain.",
+      "nonvacuity": "The parameter zero is a legal instance of the conclusion, and every larger width is another instance.",
+      "quantifiers": "Every integer m>11 is uniquely n+12 with n a natural number, and every natural n yields such a width.",
+      "scope_and_credit": "The threshold comes from Hardin’s empirical formula. The proposition addresses the full stated range beginning at twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the earliest width twelve the last term is −8 times the count at width five, so every term is defined by the source.",
+      "clause": "signed-recurrence",
+      "conclusion": "The displayed and Lean equalities place the count at the current width on the left and the identical signed sum on the right.",
+      "definitions": "The ordered coefficients for lags one through seven are 16, −64, 76, 17, −84, 48, −8. Every Lean count is cast to ℤ before combining terms.",
+      "dependencies": "At lines 37–39 the pinned result has the same integer equality for U5. The solution rewrites the frozen count to U5 at each argument.",
+      "hypotheses": "Every term uses the same literal legal-array count and each lag is at a positive width under the source threshold.",
+      "nonvacuity": "The equality constrains a concrete count at every width from twelve onward, including the first width of the claimed recurrence.",
+      "quantifiers": "Each instance fixes one width m≥12 and relates its count to the seven uniquely determined earlier widths.",
+      "scope_and_credit": "Hardin’s FORMULA records this equality as empirical. The fixed TrureTuring result supplies the proof for the asserted width range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05a5441e9d160092fe4223676ab48fa738cf754f39c22e39f8f91cb68a6db60c",
+  "repository": "lean4human/L4H-20261210-124639-FBE3-HardinA233158FiveRowArrayRecurrence",
+  "reviewer_operation": "site-review-GHEYwCmm8VwGrbXJKMqQ_mSR7n9icsUcAVZ1IoE4QCg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A233158 entry has one empirical recurrence. NAME, OFFSET, the first numerical term, COMMENTS and EXAMPLE identify the literal five-row array count, both neighbour directions and its starting width. FORMULA gives the complete signed equality and its strict threshold. Frozen README lines 5–27 and Target.lean lines 3–27 account for the count, both restrictions, the exact threshold and all seven lag terms. The A233155 table and its other sequences are cross-referenced as their own objects.",
+  "source_digest": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0",
+  "target_id": "proposition"
+}

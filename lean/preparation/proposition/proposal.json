@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $a(n)$ count all labelled $5\\times n$ arrays $x=(x_{i,j})$ with entries in $\\{0,1,2\\}$ satisfying both conditions",
+      "id": "labelled-array-count",
+      "lean_fragment": "noncomputable def hardin233158Count (n : ℕ) : ℕ :=\n  Nat.card {f : Fin 5 × Fin n → Fin 3 // hardin233158Legal f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_{i,j}+x_{i,j+1}&\\ne 2 &&(1\\le i\\le 5,\\ 1\\le j<n),\\\\",
+      "id": "horizontal-neighbours",
+      "lean_fragment": "def hardin233158RowLegal {k : ℕ} (r : Fin k → Fin 3) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_{i,j+1}+x_{i+1,j}&\\ne 2 &&(1\\le i<5,\\ 1\\le j<n).",
+      "id": "antidiagonal-neighbours",
+      "lean_fragment": "def hardin233158Compatible {k : ℕ} (r s : Fin k → Fin 3) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2\n\ndef hardin233158Legal {k r : ℕ} (f : Fin r × Fin k → Fin 3) : Prop :=\n  (∀ i, hardin233158RowLegal (fun j => f (i, j))) ∧\n  (∀ (i : Fin r) (h : i.val + 1 < r),\n    hardin233158Compatible (fun j => f (i, j)) (fun j => f (⟨i.val + 1, h⟩, j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the following empirical recurrence recorded in OEIS A233158 holds for every integer $m>11$.",
+      "id": "recurrence-index-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardin233158Count (n + 12) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(m)={}&16a(m-1)-64a(m-2)+76a(m-3)+17a(m-4)\\\\\n&-84a(m-5)+48a(m-6)-8a(m-7).\n\\end{aligned}\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "  ∀ n : ℕ, (hardin233158Count (n + 12) : ℤ) =\n    16 * (hardin233158Count (n + 11) : ℤ) -\n    64 * (hardin233158Count (n + 10) : ℤ) +\n    76 * (hardin233158Count (n + 9) : ℤ) +\n    17 * (hardin233158Count (n + 8) : ℤ) -\n    84 * (hardin233158Count (n + 7) : ℤ) +\n    48 * (hardin233158Count (n + 6) : ℤ) -\n    8 * (hardin233158Count (n + 5) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f1347f9215f49da7cc7452de09f79b88958e5b2",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the literal finite count and asks for the signed seven-lag equality at every width from 12 onward. The corresponding fixed TrureTuring result establishes this recurrence through its count of the same labelled arrays.",
+      "credit": "R. H. Hardin is credited for the OEIS entry, dated 5 December 2013. The full formal theorem is credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The date of the empirical formula’s addition and priority remain unverified.",
+      "motivation": "Hardin’s OEIS entry records an empirical recurrence for the exact number of five-row three-state arrays with horizontal and antidiagonal sum exclusion. A theorem for every stated width makes the recurrence valid beyond the tabulated data.",
+      "statement": "For every positive integer $n$, let $a(n)$ count all labelled $5\\times n$ arrays $x=(x_{i,j})$ with entries in $\\{0,1,2\\}$ satisfying both conditions\n$$\n\\begin{aligned}\nx_{i,j}+x_{i,j+1}&\\ne 2 &&(1\\le i\\le 5,\\ 1\\le j<n),\\\\\nx_{i,j+1}+x_{i+1,j}&\\ne 2 &&(1\\le i<5,\\ 1\\le j<n).\n\\end{aligned}\n$$\nProve that the following empirical recurrence recorded in OEIS A233158 holds for every integer $m>11$.\n\n$$\n\\begin{aligned}\na(m)={}&16a(m-1)-64a(m-2)+76a(m-3)+17a(m-4)\\\\\n&-84a(m-5)+48a(m-6)-8a(m-7).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A233158 recurrence for five-row three-state arrays"
+    },
+    "zh": {
+      "contribution": "冻结目标精确计数带标号数组，并要求从宽度十二开始证明七个滞后项的带符号等式。TrureTuring 的固定声明对同一批数组的完整计数成立。",
+      "credit": "源条目署名 R. H. Hardin，AUTHOR 栏日期为 2013 年 12 月 5 日。完整形式化证明归于固定提交中的 TrureTuring 声明。经验公式加入日期与历史优先权尚待查证。",
+      "motivation": "Hardin 在 OEIS 条目中列出五行三值数组的经验递推。每个水平和反对角线相邻对的元素和须异于二。全称定理把有限表格中的规律推广到原条目指定的所有宽度。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为所有满足下列两个条件的 $5\\times n$ 数组 $x=(x_{i,j})$ 的个数，各元素取自 $\\{0,1,2\\}$。\n$$\n\\begin{aligned}\nx_{i,j}+x_{i,j+1}&\\ne 2 &&(1\\le i\\le 5,\\ 1\\le j<n),\\\\\nx_{i,j+1}+x_{i+1,j}&\\ne 2 &&(1\\le i<5,\\ 1\\le j<n).\n\\end{aligned}\n$$\n证明 OEIS A233158 公式栏所记载的下列经验递推式对每个整数 $m>11$ 均成立。\n\n$$\n\\begin{aligned}\na(m)={}&16a(m-1)-64a(m-2)+76a(m-3)+17a(m-4)\\\\\n&-84a(m-5)+48a(m-6)-8a(m-7).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A233158 五行三值数组递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124639-FBE3-HardinA233158FiveRowArrayRecurrence",
+  "review_scope": {
+    "boundary_cases": "Strict successor bounds exclude wraparound. At width 1 both bond families are empty and the count is 3⁵=243. At n=0 the first required recurrence is at m=12, whose smallest lagged width is 5.",
+    "correspondence": {
+      "conclusion": "The source asks for equality of the count at width m with the signed combination of the counts at widths m−1 through m−7. The Lean target uses an equality in ℤ with identical ordered coefficients.",
+      "correspondence": "The parametrization m=n+12 maps natural indices bijectively to the source widths m≥12. Target and upstream row legality and compatibility give the same subtype of arrays, and their cardinality conventions count that subtype equally.",
+      "definitions": "The frozen count uses all functions from Fin 5 × Fin n into Fin 3 satisfying the two local predicates. Adding one to each Fin index translates the Lean coordinates to the one-based indices printed in the manuscript.",
+      "hypotheses": "Every entry lies in {0,1,2}. Each horizontal and antidiagonal bond inside the rectangle has sum unequal to 2, and row and column positions label the entries. The recurrence quantifier ranges over integer widths greater than 11.",
+      "reviewer": "site-review-GHEYwCmm8VwGrbXJKMqQ_mSR7n9icsUcAVZ1IoE4QCg",
+      "scope": "The single assertion is the empirical recurrence for the literal height-five row of A233155 at the stated onset. The general table, height-seven recurrence, and fixed-width column formulas have separate source coordinates.",
+      "source_statement": "OEIS A233158 NAME defines the five-row array count, OFFSET and the first term fix the starting width, COMMENTS identifies row five of A233155, and FORMULA gives the empirical equality for each index greater than 11."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proposed proof imports the pinned HardinA233158Row module and uses its result. HardinA233155RowTransfer lines 39–63 and 83–91 specify the legal array predicate, filtered count, and cardinality bridge.",
+    "domains": "The source defines the count at positive widths. The Lean count is defined on natural widths, with entries valued in Fin 3 and arithmetic on their natural representatives. The recurrence casts the counts to ℤ.",
+    "nonvacuity": "At any positive width the array filled with zero is legal. The antecedent-free recurrence quantifier has n=0 as its first case and includes every larger natural parameter.",
+    "preparer": "site-publication-0f1347f9215f49da7cc7452de09f79b88958e5b2",
+    "reviewer": "site-review-GHEYwCmm8VwGrbXJKMqQ_mSR7n9icsUcAVZ1IoE4QCg",
+    "source_sha256": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0",
+    "target_digest": "b7a33eae51f2992ed335bb266c100ef5b7bc3f87f43854fd945c6870503f37cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233158, NAME, OFFSET, COMMENTS and FORMULA, “Empirical: a(n) = 16*a(n-1) -64*a(n-2) +76*a(n-3) +17*a(n-4) -84*a(n-5) +48*a(n-6) -8*a(n-7) for n>11”.",
+    "path": "README.md",
+    "prior_credit": "Hardin's OEIS entry records the recurrence as empirical. The archived entry supplies numerical terms and a table through width 210. TrureTuring's pinned HardinA233158Row.result proves the recurrence for the literal labelled count at every source index m≥12. The exact date of the FORMULA addition and worldwide priority remain unverified.",
+    "revision": "0f1347f9215f49da7cc7452de09f79b88958e5b2",
+    "sha256": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0"
+  },
+  "source_digest": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0",
+  "sources": {
+    "README.md": {
+      "sha256": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hardin233158RowLegal {k : ℕ} (r : Fin k → Fin 3) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r j).val + (r ⟨j.val + 1, h⟩).val ≠ 2\n\ndef hardin233158Compatible {k : ℕ} (r s : Fin k → Fin 3) : Prop :=\n  ∀ (j : Fin k) (h : j.val + 1 < k),\n    (r ⟨j.val + 1, h⟩).val + (s j).val ≠ 2\n\ndef hardin233158Legal {k r : ℕ} (f : Fin r × Fin k → Fin 3) : Prop :=\n  (∀ i, hardin233158RowLegal (fun j => f (i, j))) ∧\n  (∀ (i : Fin r) (h : i.val + 1 < r),\n    hardin233158Compatible (fun j => f (i, j)) (fun j => f (⟨i.val + 1, h⟩, j)))\n\nnoncomputable def hardin233158Count (n : ℕ) : ℕ :=\n  Nat.card {f : Fin 5 × Fin n → Fin 3 // hardin233158Legal f}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, (hardin233158Count (n + 12) : ℤ) =\n    16 * (hardin233158Count (n + 11) : ℤ) -\n    64 * (hardin233158Count (n + 10) : ℤ) +\n    76 * (hardin233158Count (n + 9) : ℤ) +\n    17 * (hardin233158Count (n + 8) : ℤ) -\n    84 * (hardin233158Count (n + 7) : ℤ) +\n    48 * (hardin233158Count (n + 6) : ℤ) -\n    8 * (hardin233158Count (n + 5) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "b7a33eae51f2992ed335bb266c100ef5b7bc3f87f43854fd945c6870503f37cd"
+  },
+  "target_id": "proposition"
+}
