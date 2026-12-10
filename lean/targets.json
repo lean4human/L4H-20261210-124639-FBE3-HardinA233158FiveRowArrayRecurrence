@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124639-FBE3-HardinA233158FiveRowArrayRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $a(n)$ count all labelled $5\\times n$ arrays $x=(x_{i,j})$ with entries in $\\{0,1,2\\}$ satisfying both conditions\n$$\n\\begin{aligned}\nx_{i,j}+x_{i,j+1}&\\ne 2 &&(1\\le i\\le 5,\\ 1\\le j<n),\\\\\nx_{i,j+1}+x_{i+1,j}&\\ne 2 &&(1\\le i<5,\\ 1\\le j<n).\n\\end{aligned}\n$$\nProve that the following empirical recurrence recorded in OEIS A233158 holds for every integer $m>11$.\n\n$$\n\\begin{aligned}\na(m)={}&16a(m-1)-64a(m-2)+76a(m-3)+17a(m-4)\\\\\n&-84a(m-5)+48a(m-6)-8a(m-7).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A233158 recurrence for five-row three-state arrays",
+          "value": "The recurrence describes the exact count of constrained five-row arrays at every width in the stated range, and allows all later counts to be obtained from finitely many earlier counts."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为所有满足下列两个条件的 $5\\times n$ 数组 $x=(x_{i,j})$ 的个数，各元素取自 $\\{0,1,2\\}$。\n$$\n\\begin{aligned}\nx_{i,j}+x_{i,j+1}&\\ne 2 &&(1\\le i\\le 5,\\ 1\\le j<n),\\\\\nx_{i,j+1}+x_{i+1,j}&\\ne 2 &&(1\\le i<5,\\ 1\\le j<n).\n\\end{aligned}\n$$\n证明 OEIS A233158 公式栏所记载的下列经验递推式对每个整数 $m>11$ 均成立。\n\n$$\n\\begin{aligned}\na(m)={}&16a(m-1)-64a(m-2)+76a(m-3)+17a(m-4)\\\\\n&-84a(m-5)+48a(m-6)-8a(m-7).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A233158 五行三值数组递推猜想",
+          "value": "递推式刻画给定范围内所有宽度的受限五行数组的精确计数，并可由有限个初始计数求出其后各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233158, NAME, OFFSET, COMMENTS and FORMULA, “Empirical: a(n) = 16*a(n-1) -64*a(n-2) +76*a(n-3) +17*a(n-4) -84*a(n-5) +48*a(n-6) -8*a(n-7) for n>11”.",
+        "path": "README.md",
+        "prior_credit": "Hardin's OEIS entry records the recurrence as empirical. The archived entry supplies numerical terms and a table through width 210. TrureTuring's pinned HardinA233158Row.result proves the recurrence for the literal labelled count at every source index m≥12. The exact date of the FORMULA addition and worldwide priority remain unverified.",
+        "revision": "0f1347f9215f49da7cc7452de09f79b88958e5b2",
+        "sha256": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0"
+      },
+      "state": "preparing",
+      "target_digest": "b7a33eae51f2992ed335bb266c100ef5b7bc3f87f43854fd945c6870503f37cd"
+    }
+  }
 }
