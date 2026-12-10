@@ -24,6 +24,30 @@
           "value": "递推式刻画给定范围内所有宽度的受限五行数组的精确计数，并可由有限个初始计数求出其后各项。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict successor bounds exclude wraparound. At width 1 both bond families are empty and the count is 3⁵=243. At n=0 the first required recurrence is at m=12, whose smallest lagged width is 5.",
+        "correspondence": {
+          "conclusion": "The source asks for equality of the count at width m with the signed combination of the counts at widths m−1 through m−7. The Lean target uses an equality in ℤ with identical ordered coefficients.",
+          "correspondence": "The parametrization m=n+12 maps natural indices bijectively to the source widths m≥12. Target and upstream row legality and compatibility give the same subtype of arrays, and their cardinality conventions count that subtype equally.",
+          "definitions": "The frozen count uses all functions from Fin 5 × Fin n into Fin 3 satisfying the two local predicates. Adding one to each Fin index translates the Lean coordinates to the one-based indices printed in the manuscript.",
+          "hypotheses": "Every entry lies in {0,1,2}. Each horizontal and antidiagonal bond inside the rectangle has sum unequal to 2, and row and column positions label the entries. The recurrence quantifier ranges over integer widths greater than 11.",
+          "reviewer": "site-review-GHEYwCmm8VwGrbXJKMqQ_mSR7n9icsUcAVZ1IoE4QCg",
+          "scope": "The single assertion is the empirical recurrence for the literal height-five row of A233155 at the stated onset. The general table, height-seven recurrence, and fixed-width column formulas have separate source coordinates.",
+          "source_statement": "OEIS A233158 NAME defines the five-row array count, OFFSET and the first term fix the starting width, COMMENTS identifies row five of A233155, and FORMULA gives the empirical equality for each index greater than 11."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proposed proof imports the pinned HardinA233158Row module and uses its result. HardinA233155RowTransfer lines 39–63 and 83–91 specify the legal array predicate, filtered count, and cardinality bridge.",
+        "domains": "The source defines the count at positive widths. The Lean count is defined on natural widths, with entries valued in Fin 3 and arithmetic on their natural representatives. The recurrence casts the counts to ℤ.",
+        "evidence": {
+          "audit_sha256": "1cfad77091557934e89e9753d056d672e28761b91453fc06bb420314f5b0b2e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "05a5441e9d160092fe4223676ab48fa738cf754f39c22e39f8f91cb68a6db60c"
+        },
+        "nonvacuity": "At any positive width the array filled with zero is legal. The antecedent-free recurrence quantifier has n=0 as its first case and includes every larger natural parameter.",
+        "preparer": "site-publication-0f1347f9215f49da7cc7452de09f79b88958e5b2",
+        "reviewer": "site-review-GHEYwCmm8VwGrbXJKMqQ_mSR7n9icsUcAVZ1IoE4QCg",
+        "source_sha256": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0",
+        "target_digest": "b7a33eae51f2992ed335bb266c100ef5b7bc3f87f43854fd945c6870503f37cd"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "0f1347f9215f49da7cc7452de09f79b88958e5b2",
         "sha256": "f281ee92d1f62fdeafac46a9b4e48e0f89fd5f8f33853b1edd62c70204217cb0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7a33eae51f2992ed335bb266c100ef5b7bc3f87f43854fd945c6870503f37cd"
     }
   }
